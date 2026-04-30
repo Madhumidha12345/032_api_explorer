@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Country </title>
+</head>
+<body>
+
+    <label>Enter your country:</label>
+    <input type="text" id="countryInput" placeholder="India">
+    <br><br>
+
+    <label>What you need:</label>
+    <select id="dataType">
+        <option value="population">Population</option>
+        <option value="currencies">Currencies</option>
+        <option value="launguage">Launguage</option>
+    </select>
+    <br><br>
+
+    <button onclick="getData()">Get Data</button>
+
+    <script>
+        async function getData(){
+            try {
+                const country = document.getElementById("countryInput").value;
+                const type = document.getElementById("dataType").value;
+
+                const response = await fetch(`https://restcountries.com/v3.1/name/${country}`);
+                const data = await response.json();
+
+                const info = data[0];
+
+                switch(type) {
+                    case "population":
+                        console.log(`Population of ${info.name.common}:`, info.population);
+                        break;
+
+                    case "currencies":
+                        const currencies = Object.values(info.currencies)[0];
+                        console.log(`  Currencies of ${info.name.common}:`, currencies.name);
+                        break;
+
+                    case "language":
+                      constlanguage=Object.values(info.languages).join(", ")
+                        break;
+
+                    default:
+                        console.log("Invalid option");
+                }
+                resultBox.innerHTML=output;
+            } catch (error) {
+                resultBox.innerHTML = "<span style='color:red;'>Error: Country Not Found!</span>";
+                console.log("Error:", error);
+             }
+        }
+    </script>
+        
+</body>
+</html>
